@@ -1,4 +1,4 @@
-# Davi Lima · iGreen Energy — versão 3
+# Davi Lima · iGreen Energy — versão 4
 
 Website estático em HTML, CSS e JavaScript. Todos os arquivos ficam na raiz para facilitar o upload pelo navegador do GitHub. Não há instalação, servidor de aplicação ou serviço pago.
 
@@ -15,7 +15,7 @@ O pacote não exige upload de pastas. As imagens e a fonte são arquivos locais 
 
 ## Contato
 
-O WhatsApp permanece desativado até a confirmação do proprietário. Depois, preencha `whatsapp` em `config.js` com 55, DDD e número completo, somente dígitos. Todos os botões de contato usam essa configuração. O link de adesão preserva `id=34685`.
+Os botões abrem uma conversa no WhatsApp de Davi, pelo número +55 (81) 99316-1746. Para alterar o número ou a mensagem, edite `config.js`.
 
 ## SEO
 
@@ -49,7 +49,7 @@ Envie os arquivos gerados ao repositório. A configuração é opcional para o f
 
 ## Limitações
 
-A conclusão de adesão ocorre na plataforma externa da iGreen. O número de WhatsApp e a autorização de uso da marca devem ser confirmados pelo proprietário. Não houve publicação em produção.
+A conclusão de adesão ocorre na plataforma externa da iGreen. A autorização de uso da marca deve ser confirmada pelo proprietário. Não houve publicação em produção.
 
 O relatório NOTAS-V3.md descreve os cenários e o refinamento do retrato.
 

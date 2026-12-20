@@ -194,18 +194,12 @@
   document.querySelector("#calculator-form").addEventListener("submit", e => { e.preventDefault(); calculate(); });
   calculate();
 
-  const dialog = document.querySelector("#contact-dialog");
   const config = window.SITE_CONFIG || {};
   const phone = String(config.whatsapp || "").replace(/\D/g, "");
-  let opener;
-  document.querySelectorAll("[data-contact]").forEach(button => button.addEventListener("click", () => {
-    opener = button;
-    if (/^55[1-9]\d9\d{8}$/.test(phone)) {
-      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(config.message || ""), "_blank", "noopener,noreferrer");
-    } else if (typeof dialog.showModal === "function") dialog.showModal();
-    else location.href = "https://green.igreenenergy.com.br/?id=34685";
-  }));
-  dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", () => { if (opener) opener.focus(); });
+  if (/^55[1-9]\d9\d{8}$/.test(phone)) {
+    document.querySelectorAll("a[data-contact]").forEach(link => {
+      link.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(config.message || "");
+    });
+  }
+
 })();

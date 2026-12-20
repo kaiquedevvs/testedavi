@@ -321,3 +321,6 @@ dialog::backdrop{background:#07190fba}
   .bar-over-portrait .mobile-bar{transform:translateY(110%);opacity:0;visibility:hidden;pointer-events:none}
   html:not(.js) .mobile-bar{position:static}
 }
+
+footer a[data-contact]{padding:0;background:none;border:0;color:inherit}
+@media(max-width:760px){.mobile-bar a[data-contact]{background:transparent;border-color:#b8d6af;color:white}}
