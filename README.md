@@ -1,4 +1,4 @@
-# Davi Lima · iGreen Energy — versão 2
+# Davi Lima · iGreen Energy — versão 3
 
 Website estático em HTML, CSS e JavaScript. Todos os arquivos ficam na raiz para facilitar o upload pelo navegador do GitHub. Não há instalação, servidor de aplicação ou serviço pago.
 
@@ -35,7 +35,7 @@ Envie os arquivos gerados ao repositório. A configuração é opcional para o f
 - `config.js` — configuração centralizada de contato preservada.
 - `privacidade.html` — apresentação alinhada à nova identidade.
 - Imagens WebP — retrato preservado, fotografias ilustrativas e marca institucional.
-- `manrope.woff2` e `OFL-Manrope.txt` — fonte local e licença.
+- `manrope-400.woff2, manrope-500.woff2, manrope-700.woff2 e manrope-800.woff2` e `OFL-Manrope.txt` — fonte local e licença.
 - `README.md`, `TESTES.md`, `configure-seo.cjs`, `robots.txt`, `.nojekyll` — documentação e hospedagem.
 
 ## Fontes e direitos
@@ -50,3 +50,6 @@ Envie os arquivos gerados ao repositório. A configuração é opcional para o f
 ## Limitações
 
 A conclusão de adesão ocorre na plataforma externa da iGreen. O número de WhatsApp e a autorização de uso da marca devem ser confirmados pelo proprietário. Não houve publicação em produção.
+
+O relatório NOTAS-V3.md descreve os cenários e o refinamento do retrato.
+

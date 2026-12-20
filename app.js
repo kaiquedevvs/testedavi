@@ -21,17 +21,41 @@
   });
   window.matchMedia("(min-width: 1101px)").addEventListener("change", e => { if (e.matches) closeMenu(); });
   const progress = document.querySelector(".reading-progress");
+  const scenes = [...document.querySelectorAll(".hero, .profile")];
+  const portraits = [...document.querySelectorAll(".hero-art img, .profile-photo img")];
+  const mobile = window.matchMedia("(max-width: 760px)");
+  const bar = document.querySelector(".mobile-bar");
   let scheduled = false;
   function updateScroll() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
     header.classList.toggle("scrolled", window.scrollY > 20);
+    if (mobile.matches) {
+      const viewportBottom = window.visualViewport
+        ? window.visualViewport.height + window.visualViewport.offsetTop : window.innerHeight;
+      const barTop = viewportBottom - bar.getBoundingClientRect().height - 4;
+      const overlaps = portraits.some(image => {
+        const rect = image.getBoundingClientRect();
+        return rect.top < viewportBottom && rect.bottom > barTop;
+      });
+      document.body.classList.toggle("bar-over-portrait", overlaps);
+    } else document.body.classList.remove("bar-over-portrait");
+    if (!reduced.matches) {
+      const bounds = scenes.map(scene => scene.getBoundingClientRect());
+      scenes.forEach((scene, i) => {
+        const rect = bounds[i];
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        const shift = Math.max(-12, Math.min(12, (window.innerHeight / 2 - rect.top - rect.height / 2) * .025));
+        scene.style.setProperty("--scene-shift", shift.toFixed(2) + "px");
+      });
+    }
     scheduled = false;
   }
   window.addEventListener("scroll", () => {
     if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); }
   }, { passive: true });
   window.addEventListener("resize", updateScroll);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", updateScroll);
   updateScroll();
   const milestones = [...document.querySelectorAll(".milestones article")];
   milestones.forEach((item, i) => {
